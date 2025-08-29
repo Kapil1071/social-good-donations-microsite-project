@@ -1,0 +1,32 @@
+backend:
+  name: git-gateway
+  branch: main # or master, depending on your GitHub default branch
+
+media_folder: "assets" # Where to store uploaded images relative to the site root
+public_folder: "/assets" # The same folder, but relative to the public path
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - file: "index.html" # We are targeting the main index.html for content!
+        label: "Home Page Content"
+        fields:
+          - {label: "Layout", name: "layout", widget: "hidden", default: "index"}
+          - {label: "Title", name: "title", widget: "string", default: "Social Good Donations"}
+          # --- Section for About ---
+          - {label: "About Section Heading", name: "about_heading", widget: "string", default: "Our Mission"}
+          - {label: "About Text Part 1", name: "about_text_1", widget: "markdown", default: "This is where you'll describe your cause. You'll manage this text later with Netlify CMS!"}
+          - {label: "About Text Part 2", name: "about_text_2", widget: "markdown", default: "Here's some more detail about what we do and why it matters."}
+          # --- Section for Impact ---
+          - {label: "Impact Section Heading", name: "impact_heading", widget: "string", default: "Our Impact"}
+          - {label: "Impact Introduction", name: "impact_intro", widget: "markdown", default: "With your help, we've achieved so much. We believe in transparency and showing you exactly where your money goes."}
+          - label: "Impact Items"
+            name: "impact_items"
+            widget: "list"
+            fields:
+              - {label: "Item Text", name: "item_text", widget: "string"}
+              - {label: "Item Value", name: "item_value", widget: "number", value_type: "int"} # If you want to show a number
+          # --- Section for Donate ---
+          - {label: "Donate Section Heading", name: "donate_heading", widget: "string", default: "Donate Now"}
+          - {label: "Donate Text", name: "donate_text", widget: "markdown", default: "Ready to make a difference? Choose your amount or enter a custom one below."}
